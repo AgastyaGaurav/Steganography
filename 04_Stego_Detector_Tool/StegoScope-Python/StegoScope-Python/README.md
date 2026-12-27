@@ -1,0 +1,116 @@
+# StegoScope — Python Image Steganalysis
+
+A batch image forensics dashboard built in Python with Streamlit, Pillow and NumPy. It extracts candidate hidden text, identifies common text encodings and recognizable cryptographic containers, and exports inspection reports.
+
+## Quick start
+
+Use Python 3.10 or later. Open a terminal inside this project folder.
+
+```bash
+python -m venv .venv
+```
+
+Activate the virtual environment:
+
+**Windows PowerShell**
+```powershell
+.venv\Scripts\Activate.ps1
+```
+
+**macOS / Linux**
+```bash
+source .venv/bin/activate
+```
+
+Install the dependencies and start the dashboard:
+```bash
+python -m pip install -r requirements.txt
+python -m streamlit run app.py
+```
+
+Open the local URL printed by Streamlit, usually http://localhost:8501.
+
+## Dashboard workflow
+
+1. Upload multiple images (PNG/BMP/JPEG/WebP/GIF).
+2. Select Standard or Extended scan.
+3. Click Analyze batch. Alternatively, click Analyze demo images.
+4. Review the findings, filter images, and select an image to inspect candidate payloads, metadata, and LSB statistics.
+5. Download the recovered text or export the batch in CSV or JSON.
+
+## Command-line mode
+
+```bash
+python cli.py samples
+python cli.py samples --deep --json evidence.json --csv evidence.csv
+python cli.py path/to/image.png path/to/other.bmp
+```
+
+## Structure
+
+```text
+StegoScope-Python/
+  app.py                      Streamlit dashboard
+  cli.py                      Batch command-line interface
+  stegoscope/
+    __init__.py
+    analyzer.py                File analysis pipeline and heuristic result
+    container.py               Metadata and appended-data analysis
+    pixel.py                   LSB extraction and pixel statistics
+    payload.py                 Encoding and container classification
+    report.py                  JSON / CSV report generation
+  samples/                     Five demonstration PNGs with ground truth
+  tests/test_engine.py         Automated engine and integration tests
+  .streamlit/config.toml       Dark theme and upload settings
+  .github/workflows/test.yml   GitHub Actions test automation
+  .gitignore
+  requirements.txt
+  README.md
+```
+
+## GitHub deployment
+
+Extract the archive and upload the **contents** of the project folder to a new GitHub repository. The entry point is `app.py`.
+
+GitHub Pages only serves static content and cannot run this Python app. To publish a live dashboard, configure a Python-capable hosting service (for example Streamlit Community Cloud) to use the repository and `app.py`, including the requirements file. Images are sent to that host when using a hosted dashboard. For private or sensitive images, run locally.
+
+## Detection matrix
+
+| Method | Standard | Extended |
+|---|---|---|
+| Contiguous LSB stream from first pixel | RGB, R, G, B; plane 0; MSB-first bytes | RGB, R, G, B, BGR, RGBA, A; planes 0–1; both bit orders |
+| 32-bit byte and bit length prefixes | Yes | Yes |
+| NUL, FF FE and selected textual end markers | Yes | Yes |
+| PNG tEXt/zTXt/iTXt and JPEG COM | Yes | Yes |
+| PNG/JPEG/BMP/WebP trailing bytes | Yes | Yes |
+| LSB balance, transition rate, paired-count chi-square per group | Yes | Yes |
+| Plain text, Base64, hex and percent encoding | Yes | Yes |
+| JWT/JWS-like, JWE, OpenPGP and OpenSSL envelope clues | Yes | Yes |
+| Binary entropy and recognizable compression/archive signatures | Yes | Yes |
+
+### Results
+- **Payload candidate found (90):** a plausible supported frame or readable appended text.
+- **Review suggested (25/35/60):** weak statistical or payload evidence requiring human review.
+- **Metadata text found (20):** standard metadata contains readable information, but this is not evidence of covert embedding by itself.
+- **No supported payload found (0):** tested methods did not find a matching payload.
+- **Limited inspection / Error (N/A):** pixel decoding was not supported or a file could not be inspected.
+
+The signal is a qualitative heuristic, not a calibrated probability of hidden content or malicious activity.
+
+## Boundaries
+- This prototype cannot recover every steganography technique. It only probes contiguous streams starting at the first pixel and supported framing. It does not detect all keyed, scattered, transform-domain, or custom formats.
+- Pixel extraction only applies to PNG and BMP, uses Pillow-decoded RGBA, and examines up to 128 KiB per stream. JPEG, WebP and GIF receive limited container inspection.
+- PNG textual metadata and JPEG comments are supported, but full EXIF/XMP/GIF metadata parsing, JPEG DCT analysis and ciphertext decryption are not implemented.
+- The exact underlying cipher cannot be inferred from random-looking bytes. Base64, hex and URL escaping are encodings, not encryption. Extracted content is displayed as data, not executed.
+- Limits: 100 images, 40 MiB per image, 250 MiB analyzed per batch, 20 megapixels for pixel scans, 512 KiB per metadata field.
+- Images may produce false positives or false negatives. Use only with files you are authorized to inspect. Treat recovered text and generated reports as potentially sensitive.
+- Original images are decoded locally when using the local server; uploads and session previews are held in Streamlit memory. Downloaded reports are saved by your browser.
+
+## Automated testing
+
+Run:
+```bash
+python -m unittest discover -s tests -v
+```
+
+The five synthetic sample images represent clean, framed plain text, Base64-encoded text, standard PNG metadata and appended text. They are functional test fixtures, not validated real-world accuracy benchmarks.
