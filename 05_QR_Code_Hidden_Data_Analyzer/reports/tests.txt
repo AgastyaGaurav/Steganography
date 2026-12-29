@@ -1,0 +1,9 @@
+test_default_example (test_project.ProjectTests.test_default_example) ... ok
+test_prediction (test_project.ProjectTests.test_prediction) ... ok
+test_qr_text (test_project.ProjectTests.test_qr_text) ... ok
+test_worked_example (test_project.ProjectTests.test_worked_example) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.834s
+
+OK

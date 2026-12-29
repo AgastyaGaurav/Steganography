@@ -1,0 +1,1 @@
+"""QR payload inspector implementation."""

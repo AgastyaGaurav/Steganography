@@ -1,0 +1,10 @@
+$ python main.py
+guide.png URL 26 https://docs.example/guide
+review.png URL 27 http://demo@192.0.2.9/login
+
+$ python practice.py --explain
+Which practice image holds a non-URL payload?
+guide.png URL 26 https://class.example/card
+review.png other 16 Inventory tag 27
+Answer review.png
+The second QR symbol contains a plain inventory label. The reader reports other for content without an HTTP or HTTPS prefix.

@@ -1,0 +1,12 @@
+{
+  "project": "0205",
+  "title": "QR payload inspector",
+  "language": "Python",
+  "isolated": true,
+  "examples": 2,
+  "unit_tests": 4,
+  "failures": 0,
+  "run_date": "2026-12-29",
+  "platform": "Linux x86_64",
+  "python": "3.12.16"
+}
