@@ -1,0 +1,4 @@
+message bytes 20
+sealed bytes 64
+LSB slots 192
+changed channels 98

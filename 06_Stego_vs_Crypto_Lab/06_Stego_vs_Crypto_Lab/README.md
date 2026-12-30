@@ -1,0 +1,72 @@
+# Channel · Message storage cost
+
+**Python** · Steganography · 8 local tests · [Case study](docs/CASE_STUDY.md) · [Test report](docsreports/report.md)
+
+Compare the storage cost of a plain message, a sealed AES-GCM envelope and one-bit RGB embedding. Count how many RGB channel values actually change.
+
+![Channel dashboard](screenshots/studio.png)
+
+## Open the dashboard
+
+Use Python 3.10+ in a virtual environment. Run these commands in this folder.
+
+```sh
+python -m pip install -r requirements.txt
+python studio.py
+```
+
+Open the loopback address printed in your terminal if the browser does not launch. Stop the server with Ctrl+C. Opening `index.html` directly lets you explore the two recorded datasets, the practice question and the guide without installing dependencies.
+
+Enter text or upload one file. The file option preserves raw bytes. Run the example and download the resulting report.
+
+
+## Design decision
+
+The number of slots is fixed by the payload length. The number of actual changes depends on which bits already match in this particular carrier.
+
+## Run locally
+
+Use Python 3.10 or newer. Install the dependencies in a virtual environment. Run the commands from this project folder.
+
+```sh
+python -m pip install -r requirements.txt
+python main.py
+python practice.py
+```
+
+## Example output
+
+![Captured example output](screenshots/main.png)
+
+The default run reads [cover.png](test_data/cover.png), [sample.txt](test_data/sample.txt). View [the expected output](test_data/expected.txt) or [the source](src/engine.py).
+
+## Practice
+
+**How many extra bytes does the sealed envelope add?**
+
+The practice program uses [cover.png](assets/cover.png), [sample.txt](assets/sample.txt). Run `python practice.py --answer VALUE` with your prediction. Use `python practice.py --explain` for the worked answer.
+
+## Custom input
+
+```sh
+python main.py test_data/sample.txt
+```
+
+## Tests
+
+```sh
+python -m unittest discover -s tests -v
+```
+
+The local suite covers the example, the practice case, answer checking and project-specific behavior. Review the [worked exercise and test report](docsreports/report.md) or [raw test log](reports/tests.txt).
+
+## Files
+
+- [Project guide](docs/guide.md) covers inputs, implementation and limitations.
+- [Practice output](screenshots/practice.png) shows the result for the second dataset.
+- [Plain-text instructions](README.txt) include the local setup and test commands.
+- [Tests](tests/) run entirely inside this folder. Keep the included examples unchanged for reproducible checks.
+
+## Standalone repository
+
+Copy this folder with its hidden Git files. The GitHub Actions workflow under `.github/workflows/` runs at repository root. The interface, example data and engine are included here. No parent directory is needed. Space Grotesk is bundled with its [font license](web/OFL.txt).

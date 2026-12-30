@@ -1,0 +1,14 @@
+$ python main.py
+message bytes 20
+sealed bytes 64
+LSB slots 192
+changed channels 98
+
+$ python practice.py --explain
+How many extra bytes does the sealed envelope add?
+message bytes 5
+sealed bytes 49
+LSB slots 72
+changed channels 26
+Answer 44
+A 16-byte salt, 12-byte nonce and 16-byte tag add 44 bytes. The plain LSB example uses its own four-byte length field.
