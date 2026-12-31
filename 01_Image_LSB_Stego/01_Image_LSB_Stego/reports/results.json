@@ -1,0 +1,13 @@
+{
+  "project": "0201",
+  "title": "Image LSB notebook",
+  "language": "Python",
+  "isolated": true,
+  "examples": 2,
+  "unit_tests": 8,
+  "failures": 0,
+  "run_date": "2026-12-29",
+  "platform": "Linux x86_64",
+  "python": "3.12.16",
+  "dashboard_tests": 4
+}

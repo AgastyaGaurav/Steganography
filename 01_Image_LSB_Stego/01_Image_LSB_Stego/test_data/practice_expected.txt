@@ -1,0 +1,4 @@
+How many RGB channel slots are needed for this five-byte note including its length?
+PNG message recovered 5 bytes
+Answer 72
+The length uses four bytes. Nine bytes times eight bits require 72 channel slots at one bit per channel.

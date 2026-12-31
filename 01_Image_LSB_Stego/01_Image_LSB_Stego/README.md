@@ -1,0 +1,73 @@
+# Bitplane · Image steganography
+
+**Python** · Steganography · 8 local tests · [Case study](docs/CASE_STUDY.md) · [Test report](docsreports/report.md)
+
+Write a four-byte length and a short message into the lowest RGB bits of a PNG. Read it back to a separate file.
+
+![Bitplane dashboard](screenshots/studio.png)
+
+## Open the dashboard
+
+Use Python 3.10+ in a virtual environment. Run these commands in this folder.
+
+```sh
+python -m pip install -r requirements.txt
+python studio.py
+```
+
+Open the loopback address printed in your terminal if the browser does not launch. Stop the server with Ctrl+C. Opening `index.html` directly lets you explore the two recorded datasets, the practice question and the guide without installing dependencies.
+
+Select Encode, choose a carrier and type a note or import a UTF-8 TXT. Save the output. Select Decode and upload that file to recover the note as a TXT.
+
+
+## Design decision
+
+A four-byte size prefix makes extraction deterministic for a known carrier. It supplies neither a format identifier nor an integrity guarantee.
+
+## Run locally
+
+Use Python 3.10 or newer. Install the dependencies in a virtual environment. Run the commands from this project folder.
+
+```sh
+python -m pip install -r requirements.txt
+python main.py
+python practice.py
+```
+
+## Example output
+
+![Captured example output](screenshots/main.png)
+
+The default run reads [cover.png](test_data/cover.png), [sample.txt](test_data/sample.txt). View [the expected output](test_data/expected.txt) or [the source](src/engine.py).
+
+## Practice
+
+**How many RGB channel slots are needed for this five-byte note including its length?**
+
+The practice program uses [cover.png](assets/cover.png), [sample.txt](assets/sample.txt). Run `python practice.py --answer VALUE` with your prediction. Use `python practice.py --explain` for the worked answer.
+
+## Custom input
+
+```sh
+python main.py hide test_data/cover.png test_data/sample.txt output.png
+python main.py read output.png recovered.txt
+```
+
+## Tests
+
+```sh
+python -m unittest discover -s tests -v
+```
+
+The local suite covers the example, the practice case, answer checking and project-specific behavior. Review the [worked exercise and test report](docsreports/report.md) or [raw test log](reports/tests.txt).
+
+## Files
+
+- [Project guide](docs/guide.md) covers inputs, implementation and limitations.
+- [Practice output](screenshots/practice.png) shows the result for the second dataset.
+- [Plain-text instructions](README.txt) include the local setup and test commands.
+- [Tests](tests/) run entirely inside this folder. Keep the included examples unchanged for reproducible checks.
+
+## Standalone repository
+
+Copy this folder with its hidden Git files. The GitHub Actions workflow under `.github/workflows/` runs at repository root. The interface, example data and engine are included here. No parent directory is needed. Space Grotesk is bundled with its [font license](web/OFL.txt).

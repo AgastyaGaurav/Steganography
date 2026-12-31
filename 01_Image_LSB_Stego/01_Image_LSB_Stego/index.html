@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bitplane • Image steganography</title>
+  <meta name="theme-color" content="#ffb794">
+  <link rel="icon" href="web/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="web/styles.css">
+  <script defer src="web/project.js"></script>
+  <script defer src="web/app.js"></script>
+</head>
+<body>
+<header><div class="frame bar">
+  <div class="brand"><img src="web/mark.svg" width="36" height="36" alt="">Bitplane</div>
+  <nav aria-label="Project">
+    <button id="workspace" class="active">Workspace</button>
+    <button id="practice">Practice</button>
+    <button id="guide">Guide</button>
+  </nav>
+  <div class="tools"><span id="language"></span><button id="theme" aria-label="Toggle color theme"></button></div>
+</div></header>
+<main class="frame">
+  <section class="hero">
+    <div class="copy"><div class="eyebrow" id="category"></div>
+      <h1>Image steganography</h1><p id="pitch"></p>
+    </div>
+    <canvas width="840" height="410" id="art" aria-hidden="true"></canvas>
+  </section>
+  <noscript>Enable JavaScript for this dashboard, or use the command-line example in README.txt.</noscript>
+  <div id="notice" hidden></div>
+  <section id="work"></section>
+  <section id="lesson" hidden></section>
+  <section id="manual" hidden></section>
+  <footer><span id="foot"></span><span>Local processing &nbsp; / &nbsp; No cloud account</span></footer>
+</main>
+</body></html>
