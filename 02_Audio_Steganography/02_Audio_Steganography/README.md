@@ -1,0 +1,72 @@
+# Soundmark · Audio steganography
+
+**Python** · Steganography · 8 local tests · [Case study](docs/CASE_STUDY.md) · [Test report](docsreports/report.md)
+
+Embed and recover a short message in the lowest bit of each 16-bit PCM sample. The included one-second silent WAV is a reproducible test carrier.
+
+![Soundmark dashboard](screenshots/studio.png)
+
+## Open the dashboard
+
+Use Python 3.10+ in a virtual environment. Run these commands in this folder.
+
+```sh
+python -m pip install -r requirements.txt
+python studio.py
+```
+
+Open the loopback address printed in your terminal if the browser does not launch. Stop the server with Ctrl+C. Opening `index.html` directly lets you explore the two recorded datasets, the practice question and the guide without installing dependencies.
+
+Select Encode, choose a carrier and type a note or import a UTF-8 TXT. Save the output. Select Decode and upload that file to recover the note as a TXT.
+
+
+## Design decision
+
+One bit from each 16-bit sample carries the note. Resampling, normalization or conversion to a lossy format can destroy it.
+
+## Run locally
+
+Use Python 3.10 or newer. This example uses the Python standard library. Run the commands from this project folder.
+
+```sh
+python main.py
+python practice.py
+```
+
+## Example output
+
+![Captured example output](screenshots/main.png)
+
+The default run reads [sample.txt](test_data/sample.txt), [silence.wav](test_data/silence.wav). View [the expected output](test_data/expected.txt) or [the source](src/engine.py).
+
+## Practice
+
+**How many PCM samples carry the nine-byte note including its length?**
+
+The practice program uses [sample.txt](assets/sample.txt), [silence.wav](assets/silence.wav). Run `python practice.py --answer VALUE` with your prediction. Use `python practice.py --explain` for the worked answer.
+
+## Custom input
+
+```sh
+python main.py hide test_data/silence.wav test_data/sample.txt note.wav
+python main.py read note.wav note.txt
+```
+
+## Tests
+
+```sh
+python -m unittest discover -s tests -v
+```
+
+The local suite covers the example, the practice case, answer checking and project-specific behavior. Review the [worked exercise and test report](docsreports/report.md) or [raw test log](reports/tests.txt).
+
+## Files
+
+- [Project guide](docs/guide.md) covers inputs, implementation and limitations.
+- [Practice output](screenshots/practice.png) shows the result for the second dataset.
+- [Plain-text instructions](README.txt) include the local setup and test commands.
+- [Tests](tests/) run entirely inside this folder. Keep the included examples unchanged for reproducible checks.
+
+## Standalone repository
+
+Copy this folder with its hidden Git files. The GitHub Actions workflow under `.github/workflows/` runs at repository root. The interface, example data and engine are included here. No parent directory is needed. Space Grotesk is bundled with its [font license](web/OFL.txt).

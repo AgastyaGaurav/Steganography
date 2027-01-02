@@ -1,0 +1,8 @@
+$ python main.py
+PCM round trip OK 38 bytes
+
+$ python practice.py --explain
+How many PCM samples carry the nine-byte note including its length?
+PCM round trip OK 9 bytes
+Answer 104
+Four length bytes plus nine data bytes make 104 bits. The encoder stores one bit in each 16-bit sample.

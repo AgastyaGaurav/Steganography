@@ -1,0 +1,13 @@
+test_default_example (test_project.ProjectTests.test_default_example) ... ok
+test_prediction (test_project.ProjectTests.test_prediction) ... ok
+test_saved_carrier_and_capacity (test_project.ProjectTests.test_saved_carrier_and_capacity) ... ok
+test_worked_example (test_project.ProjectTests.test_worked_example) ... ok
+test_both_datasets (test_studio.StudioTests.test_both_datasets) ... ok
+test_custom_request (test_studio.StudioTests.test_custom_request) ... ok
+test_interface_assets (test_studio.StudioTests.test_interface_assets) ... ok
+test_request_boundaries (test_studio.StudioTests.test_request_boundaries) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.568s
+
+OK
